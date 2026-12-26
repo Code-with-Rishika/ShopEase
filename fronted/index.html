@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+<header class="navbar">
+    <a href="index.html" class="logo">🛍️ ShopEase</a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+    </nav>
+
+    <div class="nav-actions">
+        <a href="login.html" class="login-btn" id="loginLink">Login</a>
+        <a href="signup.html" class="signup-btn" id="signupLink">Sign Up</a>
+        <a href="my-orders.html" id="myOrdersLink" style="display:none;">
+            My Orders
+        </a>
+        <a href="cart.html" class="cart-btn">🛒 Cart</a>
+        <button id="logoutLink" style="display:none;">Logout</button>
+    </div>
+</header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">WELCOME TO SHOPEASE</span>
+            <h1>Discover Your<br>Perfect Shopping Experience</h1>
+            <p>Explore fashion, electronics, books and more.
+               Everything you love, all in one place.</p>
+
+            <a href="#products" class="shop-btn">Shop Now →</a>
+        </div>
+
+        <div class="hero-image">
+            🛍️
+            <span>✨</span>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories-section" id="categories">
+        <h2>Shop By Category</h2>
+        <p class="section-subtitle">Explore our popular collections</p>
+
+        <div class="category-grid">
+            <div class="category-card">
+                <span>👗</span>
+                <h3>Fashion</h3>
+                <p>Style for everyone</p>
+            </div>
+
+            <div class="category-card">
+                <span>🎧</span>
+                <h3>Electronics</h3>
+                <p>Latest gadgets</p>
+            </div>
+
+            <div class="category-card">
+                <span>📚</span>
+                <h3>Books</h3>
+                <p>Read and learn</p>
+            </div>
+
+            <div class="category-card">
+                <span>🏠</span>
+                <h3>Home & Living</h3>
+                <p>Make life beautiful</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <main class="products-section" id="products">
+        <div class="section-heading">
+            <div>
+                <h2>Featured Products</h2>
+                <p class="section-subtitle">
+                    Handpicked products just for you
+                </p>
+            </div>
+        </div>
+
+        <div id="product-container" class="product-grid">
+            Loading products...
+        </div>
+    </main>
+
+    <!-- Benefits -->
+    <section class="benefits">
+        <div>
+            <span>🚚</span>
+            <h3>Fast Delivery</h3>
+            <p>Get your products delivered</p>
+        </div>
+
+        <div>
+            <span>🔒</span>
+            <h3>Secure Shopping</h3>
+            <p>Your shopping experience matters</p>
+        </div>
+
+        <div>
+            <span>💬</span>
+            <h3>Customer Support</h3>
+            <p>We are here to help</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>🛍️ ShopEase</h2>
+        <p>Everything You Need, All in One Place.</p>
+        <p class="copyright">
+            © 2026 ShopEase. All Rights Reserved.
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+const token = localStorage.getItem("shopeaseToken");
+
+if (token) {
+    document.getElementById("loginLink").style.display = "none";
+    document.getElementById("signupLink").style.display = "none";
+    document.getElementById("myOrdersLink").style.display = "inline-block";
+    document.getElementById("logoutLink").style.display = "inline-block";
+}
+
+document.getElementById("logoutLink").addEventListener("click", function() {
+    localStorage.removeItem("shopeaseToken");
+    window.location.href = "login.html";
+});
+</script>
+</body>
+</html>

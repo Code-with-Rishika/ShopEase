@@ -1,0 +1,255 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f5fb;
+    min-height: 100vh;
+    padding: 35px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #25243a;
+}
+
+.auth-wrapper {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(35, 30, 75, 0.14);
+}
+
+.auth-left {
+    background: linear-gradient(145deg, #30246c, #6555d9, #8c72e8);
+    color: white;
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-left::before,
+.auth-left::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+}
+
+.auth-left::before {
+    width: 280px;
+    height: 280px;
+    right: -100px;
+    top: 120px;
+}
+
+.auth-left::after {
+    width: 200px;
+    height: 200px;
+    left: -80px;
+    bottom: 40px;
+}
+
+.brand {
+    font-size: 29px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.brand-icon {
+    font-size: 32px;
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 1;
+}
+
+.tagline {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #e2dcff;
+}
+
+.welcome-content h1 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin: 22px 0;
+}
+
+.welcome-content p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #eeeaff;
+    max-width: 350px;
+}
+
+.shopping-art {
+    font-size: 48px;
+    margin-top: 45px;
+    letter-spacing: 10px;
+}
+
+.left-footer {
+    position: relative;
+    z-index: 1;
+    font-size: 13px;
+    color: #e5e0ff;
+}
+
+.auth-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 55px;
+    background: #ffffff;
+}
+
+.form-box {
+    width: 100%;
+    max-width: 380px;
+}
+
+.mobile-brand {
+    display: none;
+    color: #6555d9;
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.form-box h2 {
+    font-size: 30px;
+    color: #292641;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #77758b;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 16px 0 7px;
+    color: #39364f;
+}
+
+form input,
+form textarea {
+    display: block;
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #deddea;
+    border-radius: 9px;
+    background: #fafaff;
+    font-size: 14px;
+    color: #292641;
+    outline: none;
+    transition: 0.25s;
+    font-family: inherit;
+}
+
+form input:focus,
+form textarea:focus {
+    border-color: #7160dc;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(113, 96, 220, 0.12);
+}
+
+form textarea {
+    min-height: 65px;
+    resize: vertical;
+}
+
+form button {
+    width: 100%;
+    margin-top: 24px;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    background: linear-gradient(100deg, #5546c8, #8067e8);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(85, 70, 200, 0.25);
+}
+
+.switch-page {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 14px;
+    color: #77758b;
+}
+
+.switch-page a,
+.back-home {
+    color: #6655d7;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    font-size: 13px;
+}
+
+#message {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+@media (max-width: 750px) {
+    body {
+        padding: 15px;
+    }
+
+    .auth-wrapper {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+    }
+
+    .auth-left {
+        display: none;
+    }
+
+    .auth-right {
+        padding: 35px 25px;
+    }
+
+    .mobile-brand {
+        display: block;
+    }
+
+    .form-box h2 {
+        font-size: 27px;
+    }
+}

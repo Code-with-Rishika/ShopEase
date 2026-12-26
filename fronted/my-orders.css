@@ -1,0 +1,358 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f8f7fc;
+    color: #25213b;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: white;
+    box-shadow: 0 3px 18px rgba(40, 20, 80, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #292044;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #8055e8;
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #625d72;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #8055e8;
+}
+
+/* Page Header */
+.page-header {
+    margin: 35px auto;
+    width: 84%;
+    min-height: 230px;
+    padding: 45px 55px;
+    border-radius: 22px;
+    background: linear-gradient(120deg, #6840c8, #a27af5);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(104, 64, 200, 0.2);
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    opacity: 0.85;
+    margin-bottom: 12px;
+}
+
+.page-header h1 {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.page-header p:last-child {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.header-icon {
+    font-size: 90px;
+    background: rgba(255,255,255,0.13);
+    width: 145px;
+    height: 145px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+}
+
+/* Main Container */
+.container {
+    width: 84%;
+    margin: 55px auto 80px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: #898497;
+    font-size: 13px;
+}
+
+.shop-btn {
+    text-decoration: none;
+    background: #8055e8;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.shop-btn:hover {
+    background: #6338c7;
+    transform: translateY(-2px);
+}
+
+/* Loading */
+.loading {
+    background: white;
+    padding: 45px;
+    text-align: center;
+    border-radius: 15px;
+    color: #8055e8;
+    font-weight: 600;
+}
+
+/* Order Card */
+.order-card {
+    background: white;
+    border-radius: 17px;
+    padding: 25px;
+    margin-bottom: 22px;
+    border: 1px solid #eeeaf7;
+    box-shadow: 0 5px 20px rgba(40, 20, 80, 0.04);
+    transition: 0.3s;
+}
+
+.order-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(40, 20, 80, 0.09);
+}
+
+.order-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0edf5;
+}
+
+.order-id {
+    font-size: 16px;
+    font-weight: 700;
+    color: #32254d;
+}
+
+.order-date {
+    color: #9992a8;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.order-status {
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #fff5dd;
+    color: #b87900;
+    text-transform: capitalize;
+}
+
+.order-status.delivered {
+    background: #e5f8ed;
+    color: #219653;
+}
+
+.order-status.cancelled {
+    background: #ffe9e9;
+    color: #d64545;
+}
+
+/* Order Bottom */
+.order-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+}
+
+.order-info p {
+    font-size: 12px;
+    color: #9992a8;
+    margin-bottom: 7px;
+}
+
+.order-info h3 {
+    font-size: 19px;
+    color: #32254d;
+}
+
+.order-info strong {
+    color: #8055e8;
+}
+
+.details-btn {
+    background: #f1ebff;
+    color: #7547d1;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.details-btn:hover {
+    background: #8055e8;
+    color: white;
+}
+
+/* Empty State */
+.empty-orders {
+    background: white;
+    text-align: center;
+    padding: 65px 20px;
+    border-radius: 18px;
+}
+
+.empty-orders .empty-icon {
+    font-size: 65px;
+    margin-bottom: 18px;
+}
+
+.empty-orders h2 {
+    margin-bottom: 10px;
+}
+
+.empty-orders p {
+    color: #9992a8;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* Footer */
+footer {
+    background: #241b38;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+footer h2 {
+    color: #b99aff;
+    margin-bottom: 12px;
+}
+
+footer p {
+    font-size: 13px;
+    color: #c4bdcf;
+    margin-bottom: 10px;
+}
+
+.copyright {
+    margin-top: 22px;
+    font-size: 11px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .page-header,
+    .container {
+        width: 92%;
+    }
+
+    .page-header {
+        padding: 30px 25px;
+        min-height: 180px;
+    }
+
+    .page-header h1 {
+        font-size: 30px;
+    }
+
+    .header-icon {
+        width: 80px;
+        height: 80px;
+        font-size: 45px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .order-card {
+        padding: 18px;
+    }
+
+    .order-bottom {
+        gap: 15px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 400px) {
+    .header-icon {
+        display: none;
+    }
+
+    .page-header h1 {
+        font-size: 27px;
+    }
+}

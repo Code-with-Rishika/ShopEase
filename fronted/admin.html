@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="admin-container">
+
+    <aside class="sidebar">
+        <h2><i class="fas fa-shopping-bag"></i> ShopEase</h2>
+        <p class="admin-label">ADMIN PANEL</p>
+
+        <nav>
+    <a href="#" class="nav-link active" data-section="dashboardSection">
+        <i class="fas fa-chart-pie"></i> Dashboard
+    </a>
+
+    <a href="#" class="nav-link" data-section="products">
+        <i class="fas fa-box"></i> Products
+    </a>
+
+    <a href="#" class="nav-link" data-section="ordersSection">
+        <i class="fas fa-shopping-cart"></i> Orders
+    </a>
+
+    <a href="#" class="nav-link" data-section="users">
+        <i class="fas fa-users"></i> Users
+    </a>
+</nav>
+        <button id="logoutBtn" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </aside>
+
+    <main class="main-content">
+       <section class="content-section active" id="dashboardSection">
+        <header class="topbar">
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Welcome to your ShopEase Admin Panel</p>
+            </div>
+            <div class="admin-profile">
+                <i class="fas fa-user-circle"></i>
+                <span>Administrator</span>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple"><i class="fas fa-box"></i></div>
+                <h3>Total Products</h3>
+                <h2 id="totalProducts">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange"><i class="fas fa-shopping-cart"></i></div>
+                <h3>Total Orders</h3>
+                <h2 id="totalOrders">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fas fa-users"></i></div>
+                <h3>Total Users</h3>
+                <h2 id="totalUsers">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="fas fa-indian-rupee-sign"></i></div>
+                <h3>Total Revenue</h3>
+                <h2 id="totalRevenue">₹0</h2>
+            </div>
+
+        </section>
+        </section>
+
+        <section class="content-section" id="products">
+            <div class="section-heading">
+                <div class="product-header">
+                <div>
+                    <h2>Product Management</h2>
+                    <p>Manage your store products</p>
+                </div>
+                <button id="addProductBtn">
+                    <i class="fas fa-plus"></i> Add Product
+                </button>
+                </div>
+                <div id="addProductFormContainer" style="display:none; margin:20px 0; padding:20px; background:white; border-radius:12px;">
+
+    <h2>Add New Product</h2>
+
+    <form id="addProductForm">
+
+        <input type="text" id="productName"
+            placeholder="Product Name" required>
+
+        <textarea id="productDescription"
+            placeholder="Product Description" required></textarea>
+
+        <input type="number" id="productPrice"
+            placeholder="Price" min="1" step="0.01" required>
+
+        <input type="number" id="productStock"
+            placeholder="Stock Quantity" min="0" required>
+
+        <input type="text" id="productImage"
+            placeholder="Product Image URL">
+
+        <input type="number" id="productCategory"
+            placeholder="Category ID" min="1" required>
+
+        <button type="submit">Save Product</button>
+        <button type="button" id="cancelProductBtn">Cancel</button>
+
+    </form>
+
+</div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product Name</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productTable">
+                        <tr>
+                            <td colspan="5">Loading products...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Order Management Section -->
+
+<section class="content-section" id="ordersSection">
+
+    <div class="section-header">
+        <h2>Order Management</h2>
+        <p>Manage and track customer orders</p>
+    </div>
+
+    <div class="table-container">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer Name</th>
+                    <th>Total Amount</th>
+                    <th>Order Date</th>
+                    <th>Order Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="ordersTable">
+                <tr>
+                    <td colspan="5">Loading orders...</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+        <!-- User Management Section -->
+
+<section class="content-section" id="users">
+
+    <div class="section-header">
+        <h2>User Management</h2>
+        <p>View and manage registered customers</p>
+    </div>
+
+    <div class="user-search">
+        <input
+            type="text"
+            id="userSearch"
+            placeholder="Search by name or email..."
+        >
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>User ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Registered Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="usersTable">
+                <tr>
+                    <td colspan="6">Loading users...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+    </main>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
