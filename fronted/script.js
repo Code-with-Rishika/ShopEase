@@ -6,7 +6,7 @@ console.log("current User:",user);
 
 async function loadProducts() {
     try {
-        const response = await fetch("http://localhost:5000/api/products");
+        const response = await fetch("https://shopease-backend-6fi5.onrender.com/api/products");
         const products = await response.json();
 
         container.innerHTML = "";
@@ -35,7 +35,7 @@ async function loadProducts() {
 
 async function addToCart(productId) {
     try {
-        const response = await fetch("http://localhost:5000/api/cart/add", {
+        const response = await fetch("https://shopease-backend-6fi5.onrender.com/api/cart/add", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

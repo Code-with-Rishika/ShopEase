@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api/admin";
+const API_URL = "https://shopease-backend-6fi5.onrender.com/api/admin";
 
 // Get JWT token
 const token = localStorage.getItem("shopeaseToken");
@@ -185,7 +185,7 @@ document.getElementById("addProductForm").addEventListener("submit", async (e) =
     };
 
     try {
-        const response = await fetch("http://localhost:5000/api/admin/products", {
+        const response = await fetch("https://shopease-backend-6fi5.onrender.com/api/admin/products", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -243,7 +243,7 @@ async function editProduct(product) {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/api/admin/products/${product.id}`,
+            `https://shopease-backend-6fi5.onrender.com/api/admin/products/${product.id}`,
             {
                 method: "PUT",
                 headers: {
@@ -427,7 +427,7 @@ async function deleteUser(id) {
     try {
 
         const response = await fetch(
-            `http://localhost:5000/api/admin/users/${id}`,
+            `https://shopease-backend-6fi5.onrender.com/api/admin/users/${id}`,
             {
                 method: "DELETE",
                 headers: {

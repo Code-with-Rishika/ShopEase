@@ -31,7 +31,7 @@ function escapeHTML(value) {
 async function loadCart() {
     try {
         const response = await fetch(
-            `http://localhost:5000/api/cart/${user.id}`
+            `https://shopease-backend-6fi5.onrender.com/api/cart/${user.id}`
         );
 
         if (!response.ok) {
@@ -127,7 +127,7 @@ async function updateQuantity(cartItemId, quantity) {
 
     try {
         const response = await fetch(
-            "http://localhost:5000/api/cart/update",
+            "https://shopease-backend-6fi5.onrender.com/api/cart/update",
             {
                 method: "PUT",
                 headers: {
@@ -166,7 +166,7 @@ async function removeProduct(cartItemId) {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/api/cart/remove/${cartItemId}`,
+            `https://shopease-backend-6fi5.onrender.com/api/cart/remove/${cartItemId}`,
             {
                 method: "DELETE",
                 headers: {
@@ -212,7 +212,7 @@ checkoutButton.addEventListener("click", async () => {
 
     try {
         const response = await fetch(
-            "http://localhost:5000/api/orders/place-order",
+            "https://shopease-backend-6fi5.onrender.com/api/orders/place-order",
             {
                 method: "POST",
                 headers: {

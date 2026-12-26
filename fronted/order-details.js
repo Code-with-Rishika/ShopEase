@@ -30,7 +30,7 @@ async function loadOrderDetails() {
     try {
 
         const response = await fetch(
-            `http://localhost:5000/api/orders/details/${orderId}`
+            `https://shopease-backend-6fi5.onrender.com/api/orders/details/${orderId}`
         );
 
         const result = await response.json();
