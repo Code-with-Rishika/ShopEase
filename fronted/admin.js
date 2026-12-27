@@ -472,6 +472,7 @@ async function deleteUser(id) {
 
 // Load all orders
 async function loadOrders() {
+    console.log("ORDER FUNCTION LOADED");
 
     const table = document.getElementById("ordersTable");
 
