@@ -463,3 +463,128 @@ async function deleteUser(id) {
 
     }
 }
+// ===============================
+// ORDER MANAGEMENT
+// ===============================
+
+// Load all orders
+async function loadOrders() {
+
+    const table = document.getElementById("ordersTable");
+
+    try {
+        const data = await adminFetch("/orders");
+
+        table.innerHTML = "";
+
+        if (!data.orders || data.orders.length === 0) {
+            table.innerHTML = `
+                <tr>
+                    <td colspan="6">No orders found</td>
+                </tr>
+            `;
+            return;
+        }
+
+        data.orders.forEach(order => {
+
+            const row = document.createElement("tr");
+
+            const values = [
+                order.id,
+                order.customer_name || "Customer",
+                "₹" + Number(order.total_amount || 0).toLocaleString("en-IN"),
+                order.created_at
+                    ? new Date(order.created_at).toLocaleDateString("en-IN")
+                    : "N/A",
+                order.order_status || "Pending"
+            ];
+
+            values.forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            // Status action
+            const actionCell = document.createElement("td");
+
+            const statusSelect = document.createElement("select");
+
+            ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"]
+                .forEach(status => {
+
+                    const option = document.createElement("option");
+                    option.value = status;
+                    option.textContent = status;
+
+                    if (status === order.order_status) {
+                        option.selected = true;
+                    }
+
+                    statusSelect.appendChild(option);
+                });
+
+            const updateButton = document.createElement("button");
+            updateButton.textContent = "Update";
+
+            updateButton.onclick = () => {
+                updateOrderStatus(order.id, statusSelect.value);
+            };
+
+            actionCell.append(statusSelect, updateButton);
+            row.appendChild(actionCell);
+
+            table.appendChild(row);
+        });
+
+    } catch (error) {
+
+        console.error("Orders Error:", error);
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6">Failed to load orders: ${error.message}</td>
+            </tr>
+        `;
+    }
+}
+
+
+// Update order status
+async function updateOrderStatus(orderId, status) {
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/orders/${orderId}/status`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    order_status: status
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Status update failed");
+        }
+
+        alert("Order status updated successfully!");
+
+        loadOrders();
+
+    } catch (error) {
+
+        console.error("Order Status Error:", error);
+        alert("Update failed: " + error.message);
+
+    }
+}
+loadOrders();
