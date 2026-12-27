@@ -288,6 +288,9 @@ navLinks.forEach(link => {
 
         const sectionId = this.dataset.section;
         const target = document.getElementById(sectionId);
+        if(sectionId === "orderSection"){
+            loadOrders();
+        }
 
         if (target) {
             target.scrollIntoView({
